@@ -1,6 +1,6 @@
 # James Li
 
-Academic portfolio for [jli-projects.github.io](https://jli-projects.github.io/).
+Academic portfolio for [jamesli-research.github.io](https://jamesli-research.github.io/).
 
 GitHub Pages serves the root of the `main` branch. Open `index.html` in a browser to preview the site. There is no build step.
 
