@@ -7,7 +7,6 @@
   <meta name="description" content="James Li, PhD student in numerical analysis at the University of Manchester. Research on numerical stability of neural networks, structured backward error analysis and mixed-precision computation.">
   <meta name="author" content="James Li">
   <link rel="canonical" href="https://jamesli-research.github.io/">
-  <link rel="icon" href="assets/jl.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
 </head>
@@ -26,27 +25,17 @@
   </svg>
   <a class="skip" href="#about">Skip to main content</a>
   <header>
-    <div class="wrap header-row">
-      <a class="brand" href="#top" aria-label="James Li, home"><img src="assets/jl.svg" alt="" width="45" height="38"></a>
-      <nav aria-label="Main">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#background">Background</a>
-      </nav>
-      <a class="cv" href="james-li-cv.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF in a new tab)"><svg aria-hidden="true"><use href="#file"/></svg>CV</a>
-    </div>
+    <nav class="wrap" aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+    </nav>
   </header>
   <div class="wrap layout">
     <aside class="profile" aria-label="Profile and contact">
-      <div class="identity">
-        <button class="knot-open" type="button" aria-label="Explore quantisation with a trefoil knot" aria-haspopup="dialog" title="Explore quantisation"><img src="assets/knot-12.webp" alt="Blue wireframe trefoil knot" width="576" height="560"></button>
-        <div>
-          <h1>James Li</h1>
-          <p class="position">PhD Student in Numerical&#160;Analysis</p>
-          <a class="uni" href="https://www.manchester.ac.uk/">University of Manchester</a>
-        </div>
-      </div>
+      <h1>James Li</h1>
+      <p class="position">PhD Student in Numerical&#160;Analysis</p>
+      <a class="uni" href="https://www.manchester.ac.uk/">University of Manchester</a>
       <ul class="contacts">
         <li class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Manchester, UK</li>
         <li><a href="mailto:jamesliengineer@protonmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a></li>
@@ -93,27 +82,10 @@
           </div>
         </article>
       </section>
-      <section id="projects">
-        <h2>Research projects</h2>
-        <article>
-          <h3>Reduced-precision neural networks</h3>
-          <p>An equilibrium network computes its output by iterating until it reaches a fixed point. Rounding its weights can stop that iteration from converging. In our <a href="https://arxiv.org/abs/2603.10562">2026 paper</a>, we give a test for when convergence is guaranteed and bound how far the fixed point can move. In our MNIST experiments, quantisation-aware training restored the guarantee at four bits.</p>
-          <button type="button" class="text-link knot-open" aria-haspopup="dialog">Try a visual example of quantisation</button>
-        </article>
-        <article>
-          <h3>Modelling the atmosphere of Venus</h3>
-          <p>For my honours thesis at the Australian National University, I worked with collaborators at Caltech to study sulphur in Venus’s atmosphere. I wrote Python software to link a one-dimensional photochemistry model (KINETICS) with a three-dimensional model of atmospheric circulation (VTGCM).</p>
-        </article>
-        <article>
-          <h3>State estimation for Cassie</h3>
-          <p>As a volunteer researcher at the Australian Centre for Field Robotics in Sydney, I implemented a state estimator for Cassie, a bipedal robot, using the Robot Operating System (ROS).</p>
-        </article>
-      </section>
       <section id="background">
         <h2>Background</h2>
         <p>I completed my Master of Engineering in Electrical Engineering at the University of Sydney in 2025. I also hold a Bachelor of Engineering (Honours) in Mechatronic Systems and a Bachelor of Science in Mathematics with a minor in Physics from the Australian National University.</p>
         <p>At ANU, I tutored mathematics, engineering design and electronics. I also worked as an electrical engineer at Viortec, designing the interface between the electronics and mechanical parts of an orthopaedic surgical device.</p>
-        <p>For more on my teaching and engineering experience, see my <a href="james-li-cv.pdf" target="_blank" rel="noopener">curriculum vitae (PDF)</a>.</p>
       </section>
       <footer><span>© James Li</span><a href="mailto:jamesliengineer@protonmail.com">jamesliengineer@protonmail.com</a></footer>
     </main>
@@ -123,14 +95,6 @@
     <div class="modal-top"><h2 id="cite-heading">BibTeX citation</h2><form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></form></div>
     <pre id="citation-text" tabindex="0"></pre>
     <div class="resources"><button id="copy-bib"><svg aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button><a id="save-bib" download>Download .bib</a><span role="status" id="copy-status"></span></div>
-  </dialog>
-  <dialog id="quantisation" aria-labelledby="demo-heading">
-    <div class="modal-top"><h2 id="demo-heading">Quantising a trefoil knot</h2><form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></form></div>
-    <p>Each point on the surface has three coordinates. Lower the precision to see what happens when we round each coordinate to a smaller set of equally spaced values.</p>
-    <img id="knot" alt="Trefoil knot at 12 bits per coordinate" width="576" height="560" src="assets/knot-12.webp">
-    <div class="readout"><label for="bits">Bits per coordinate</label><output id="levels" for="bits">12 bits · 4,096 values</output></div>
-    <input type="range" min="3" max="12" value="12" id="bits">
-    <p class="caption">This illustration uses uniform quantisation of a geometric surface. The paper studies the effect of rounding neural network weights.</p>
   </dialog>
 </body>
 </html>

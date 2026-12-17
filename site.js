@@ -5,10 +5,15 @@ const navigation = document.querySelectorAll('nav a');
 const header = document.querySelector('header');
 function highlightSection() {
   const offset = header.offsetHeight + 46;
-  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const bottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   let section = sections[0];
   for (const item of sections) {
     if (item.getBoundingClientRect().top <= offset || bottom) section = item;
+  }
+  // On tall screens more than one section can share the last scroll position.
+  if (bottom) {
+    const target = sections.find(item => '#' + item.id === location.hash);
+    if (target && target.getBoundingClientRect().top >= header.offsetHeight) section = target;
   }
   for (const link of navigation) {
     if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
@@ -17,6 +22,7 @@ function highlightSection() {
 }
 window.addEventListener('scroll', highlightSection, {passive: true});
 window.addEventListener('resize', highlightSection);
+window.addEventListener('hashchange', highlightSection);
 highlightSection();
 
 const references = {
@@ -69,36 +75,9 @@ document.querySelector('#copy-bib').addEventListener('click', async () => {
   }
 });
 
-const demo = document.querySelector('#quantisation');
-const slider = document.querySelector('#bits');
-const levels = document.querySelector('#levels');
-const knot = document.querySelector('#knot');
-function setPrecision() {
-  const bits = slider.valueAsNumber;
-  const values = (2 ** bits).toLocaleString('en-GB');
-  levels.value = bits + ' bits · ' + values + ' values';
-  slider.setAttribute('aria-valuetext', bits + ' bits per coordinate, ' + values + ' possible values');
-  knot.alt = 'Trefoil knot at ' + bits + ' bits per coordinate';
-  knot.src = 'assets/knot-' + bits + '.webp';
-}
-slider.addEventListener('input', setPrecision);
-for (const button of document.querySelectorAll('.knot-open')) {
-  button.addEventListener('click', () => {
-    slider.value = 12;
-    setPrecision();
-    demo.showModal();
-    slider.focus({preventScroll: true});
-    // Only fetch extra views when someone opens the illustration.
-    for (let bits = 11; bits >= 3; bits--) {
-      new Image().src = 'assets/knot-' + bits + '.webp';
-    }
-  });
-}
-for (const modal of document.querySelectorAll('dialog')) {
-  modal.addEventListener('click', event => {
-    if (event.target !== modal) return;
-    const box = modal.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) modal.close();
-  });
-}
+citation.addEventListener('click', event => {
+  if (event.target !== citation) return;
+  const box = citation.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) citation.close();
+});
