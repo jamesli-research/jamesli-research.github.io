@@ -5,15 +5,16 @@ const navigation = document.querySelectorAll('nav a');
 const header = document.querySelector('header');
 function highlightSection() {
   const offset = header.offsetHeight + 46;
-  const bottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   let section = sections[0];
   for (const item of sections) {
-    if (item.getBoundingClientRect().top <= offset || bottom) section = item;
+    if (item.getBoundingClientRect().top <= offset) section = item;
   }
-  // On tall screens more than one section can share the last scroll position.
+  // Several headings can share the same scroll position on tall screens.
   if (bottom) {
     const target = sections.find(item => '#' + item.id === location.hash);
     if (target && target.getBoundingClientRect().top >= header.offsetHeight) section = target;
+    else if (window.scrollY > 0) section = sections[sections.length - 1];
   }
   for (const link of navigation) {
     if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
@@ -23,6 +24,7 @@ function highlightSection() {
 window.addEventListener('scroll', highlightSection, {passive: true});
 window.addEventListener('resize', highlightSection);
 window.addEventListener('hashchange', highlightSection);
+window.addEventListener('pageshow', highlightSection);
 highlightSection();
 
 const references = {
@@ -37,7 +39,7 @@ const references = {
 }`,
   parkinson2025: `@article{parkinson2025venus,
   author = {Parkinson, C. D. and Bougher, S. W. and Mills, F. P. and Yung, Y. L. and Brecht, A. and Li, J. and Hu, R. and Gronoff, G.},
-  title = {{Venus} as an Exoplanet: {I}. An Initial Exploration of the {3-D} Energy Balance for a {CO$_2$}-Rich Exoplanetary Atmosphere Around the {M}-Dwarf Star {GJ 436}},
+  title = {{Venus} as an Exoplanet: {I}. {An} Initial Exploration of the {3-D} Energy Balance for a {CO$_2$}-Rich Exoplanetary Atmosphere Around the {M}-Dwarf Star {GJ 436}},
   journal = {Journal of Geophysical Research: Planets},
   year = {2025},
   volume = {130},
@@ -59,6 +61,7 @@ for (const button of document.querySelectorAll('[data-cite]')) {
     download.href = 'data:application/x-bibtex;charset=utf-8,' + encodeURIComponent(bib.textContent + '\n');
     download.download = key + '.bib';
     citation.showModal();
+    bib.scrollTop = 0;
   });
 }
 document.querySelector('#copy-bib').addEventListener('click', async () => {

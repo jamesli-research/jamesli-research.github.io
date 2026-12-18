@@ -4,11 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>James Li | Numerical Analysis | University of Manchester</title>
-  <meta name="description" content="James Li, PhD student in numerical analysis at the University of Manchester. Research on numerical stability of neural networks, structured backward error analysis and mixed-precision computation.">
+  <meta name="description" content="James Li, PhD student in numerical analysis at the University of Manchester. Research in numerical linear algebra, backward error analysis and mixed-precision computation.">
   <meta name="author" content="James Li">
   <link rel="canonical" href="https://jamesli-research.github.io/">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://jamesli-research.github.io/">
+  <meta property="og:title" content="James Li | Numerical Analysis | University of Manchester">
+  <meta property="og:description" content="Research in numerical linear algebra, structured perturbation theory, backward error analysis and mixed-precision computation.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://jamesli-research.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "James Li",
+      "jobTitle": "PhD student in numerical analysis",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Manchester",
+        "url": "https://www.manchester.ac.uk/"
+      },
+      "knowsAbout": [
+        "Numerical linear algebra", "Structured perturbation theory",
+        "Backward error analysis", "Mixed-precision computation",
+        "Numerical stability of neural networks"
+      ],
+      "sameAs": [
+        "https://orcid.org/0009-0003-3538-5131",
+        "https://github.com/JLi-Projects",
+        "https://www.linkedin.com/in/james-li-9564a9196/"
+      ]
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -45,47 +77,51 @@
       </ul>
     </aside>
     <main>
-      <section id="about">
+      <section id="about" tabindex="-1">
         <h2>About me</h2>
-        <p>I’m a first-year PhD student in numerical analysis at the University of Manchester. I’m part of the <a href="https://www.maths.manchester.ac.uk/research/themes/numerical-analysis-and-scientific-computing/">Numerical Analysis and Scientific Computing group</a>, supervised by <a href="https://www.maths.manchester.ac.uk/~ftisseur/index.php">Professor Françoise Tisseur</a> and <a href="https://personalpages.manchester.ac.uk/staff/marcus.webb/">Dr Marcus Webb</a>.</p>
-        <p>I study the <strong>numerical stability of neural networks</strong>. I’m particularly interested in structured backward error analysis and mixed-precision computation. How much precision can we give up in different parts of a network and still trust the result?</p>
-        <p>My PhD builds on my master’s thesis at the University of Sydney. Working with <a href="https://www.tchaffey.com/">Dr Thomas Chaffey</a> and <a href="https://profiles.sydney.edu.au/philip.leong/about">Professor Philip Leong</a>, I used tools from control theory to study when equilibrium networks still converge after we round their weights.</p>
+        <p>I am a PhD student in numerical analysis at the <a href="https://www.manchester.ac.uk/">University of Manchester</a>, where I am a member of the <a href="https://www.maths.manchester.ac.uk/research/themes/numerical-analysis-and-scientific-computing/">Numerical Analysis and Scientific Computing Group</a>. I am supervised by <a class="person" href="https://www.maths.manchester.ac.uk/~ftisseur/index.php">Professor Françoise Tisseur</a> and <a class="person" href="https://personalpages.manchester.ac.uk/staff/marcus.webb/">Dr Marcus Webb</a>, and supported by a President's Doctoral Scholarship.</p>
+        <p>My research interests lie in numerical linear algebra, particularly structured perturbation theory, backward error analysis and mixed-precision computation. I am currently investigating the numerical stability of neural networks and the mathematical principles underlying their successful evaluation in reduced precision.</p>
+        <p>Previously, I completed my master's degree at the <a href="https://www.sydney.edu.au/">University of Sydney</a>, where I worked with <a class="person" href="https://www.tchaffey.com/">Dr Thomas Chaffey</a> and <a class="person" href="https://profiles.sydney.edu.au/philip.leong/about">Professor Philip Leong</a> on the quantisation robustness of monotone operator equilibrium networks using tools from control theory.</p>
       </section>
 
-      <section id="publications">
+      <section id="publications" tabindex="-1">
         <h2>Publications</h2>
-        <article class="paper">
-          <img class="figure" src="assets/network.svg" width="220" height="156" alt="A neural network with a feedback loop">
+        <article class="paper" aria-labelledby="mondeq" itemscope itemtype="https://schema.org/ScholarlyArticle">
+          <meta itemprop="identifier" content="https://doi.org/10.1109/LCSYS.2026.3703783">
+          <img class="figure" src="assets/quantisation.svg" width="164" height="160" alt="Uniform quantisation staircase showing the rounding error when a weight of 1.64Δ rounds to 2Δ.">
           <div>
-            <h3><a href="https://ieeexplore.ieee.org/document/11563826">Quantization Robustness of Monotone Operator Equilibrium Networks</a></h3>
+            <h3 id="mondeq" itemprop="name"><a itemprop="url" href="https://ieeexplore.ieee.org/document/11563826">Quantization Robustness of Monotone Operator Equilibrium Networks</a></h3>
             <p class="authors"><strong>James Li</strong>, Philip H. W. Leong and Thomas Chaffey</p>
-            <p class="journal"><em>IEEE Control Systems Letters</em>, 10, 1651–1656 (2026)</p>
+            <p class="journal"><em>IEEE Control Systems Letters</em>, 10, <span>1651–1656 (<time itemprop="datePublished" datetime="2026">2026</time>)</span></p>
+            <p class="summary" itemprop="description">We derive sufficient conditions under which weight quantisation preserves convergence and establish bounds on the resulting equilibrium error.</p>
             <div class="resources">
               <a href="https://ieeexplore.ieee.org/document/11563826"><svg aria-hidden="true"><use href="#file"/></svg>IEEE Xplore</a>
-              <a href="https://arxiv.org/abs/2603.10562"><svg aria-hidden="true"><use href="#arxiv"/></svg>arXiv</a>
-              <a href="https://github.com/JLi-Projects/mondeq-quant"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
-              <button data-cite="li2026" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+              <a href="https://arxiv.org/abs/2603.10562" aria-label="arXiv preprint for the MonDEQ paper"><svg aria-hidden="true"><use href="#arxiv"/></svg>arXiv</a>
+              <a href="https://github.com/JLi-Projects/mondeq-quant" aria-label="Code for the MonDEQ paper"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
+              <button data-cite="li2026" aria-label="BibTeX for the MonDEQ paper" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
           </div>
         </article>
-        <article class="paper">
+        <article class="paper" aria-labelledby="venus" itemscope itemtype="https://schema.org/ScholarlyArticle">
+          <meta itemprop="identifier" content="https://doi.org/10.1029/2024JE008540">
           <img class="figure" src="assets/venus.svg" width="210" height="145" alt="Illustration of a Venus-like exoplanet">
           <div>
-            <h3><a href="https://doi.org/10.1029/2024JE008540">Venus as an Exoplanet: I. An Initial Exploration of the 3-D Energy Balance for a CO₂-Rich Exoplanetary Atmosphere Around the M-Dwarf Star GJ 436</a></h3>
+            <h3 id="venus" itemprop="name"><a itemprop="url" href="https://doi.org/10.1029/2024JE008540">Venus as an Exoplanet: I. An Initial Exploration of the 3-D Energy Balance for a CO₂-Rich Exoplanetary Atmosphere Around the M-Dwarf Star GJ 436</a></h3>
             <p class="authors">C. D. Parkinson, S. W. Bougher, F. P. Mills, Y. L. Yung, A. Brecht, <strong>J. Li</strong>, R. Hu and G. Gronoff</p>
-            <p class="journal"><em>Journal of Geophysical Research: Planets</em>, 130(10), e2024JE008540 (2025)</p>
+            <p class="journal"><em>Journal of Geophysical Research: Planets</em>, 130(10), <span>e2024JE008540 (<time itemprop="datePublished" datetime="2025">2025</time>)</span></p>
+            <p class="summary" itemprop="description">In three-dimensional simulations of a Venus-like exoplanet, CO₂ emission at 15&#8239;μm offsets ultraviolet and near-infrared heating in parts of the upper atmosphere.</p>
             <div class="resources">
-              <a href="https://doi.org/10.1029/2024JE008540"><svg aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <a href="https://arxiv.org/abs/2205.10958"><svg aria-hidden="true"><use href="#arxiv"/></svg>arXiv</a>
-              <button data-cite="parkinson2025" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+              <a href="https://doi.org/10.1029/2024JE008540" aria-label="Paper on Venus as an exoplanet"><svg aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <a href="https://arxiv.org/abs/2205.10958" aria-label="arXiv preprint of the Venus paper (earlier version)"><svg aria-hidden="true"><use href="#arxiv"/></svg>arXiv</a>
+              <button data-cite="parkinson2025" aria-label="BibTeX for the Venus paper" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
           </div>
         </article>
       </section>
-      <section id="background">
+      <section id="background" tabindex="-1">
         <h2>Background</h2>
-        <p>I completed my Master of Engineering in Electrical Engineering at the University of Sydney in 2025. I also hold a Bachelor of Engineering (Honours) in Mechatronic Systems and a Bachelor of Science in Mathematics with a minor in Physics from the Australian National University.</p>
-        <p>At ANU, I tutored mathematics, engineering design and electronics. I also worked as an electrical engineer at Viortec, designing the interface between the electronics and mechanical parts of an orthopaedic surgical device.</p>
+        <p>I hold a Master of Engineering in Electrical Engineering (2025). At the <a href="https://www.anu.edu.au/">Australian National University</a>, I completed a Bachelor of Engineering (Honours) in Mechatronic Systems and a Bachelor of Science in Mathematics with a minor in Physics.</p>
+        <p>I tutored mathematics, engineering design and electronics at ANU. I also worked as an electrical engineer at Viortec, designing the interface between the electronic and mechanical components of an orthopaedic surgical device.</p>
       </section>
       <footer><span>© James Li</span><a href="mailto:jamesliengineer@protonmail.com">jamesliengineer@protonmail.com</a></footer>
     </main>

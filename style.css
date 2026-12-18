@@ -19,15 +19,19 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-a {color: var(--link); text-decoration: none}
-a:hover {text-decoration: underline; text-underline-offset: .2em}
+a {color: var(--link); text-decoration: none; text-underline-offset: .17em}
+main p a, .uni, footer a {text-decoration: underline 1px; text-decoration-color: #688eb0}
+a:hover, a:focus-visible {text-decoration: underline; text-decoration-color: currentColor}
 button {font: inherit; color: inherit; cursor: pointer; border: none; margin: 0; background: transparent; padding: 0}
-button:focus-visible, a:focus-visible {outline: 3px solid #4087cb; outline-offset: 4px}
+:focus-visible {outline: 2px solid var(--link); outline-offset: 3px}
+section:focus-visible {outline: none}
+section:focus-visible h2 {outline: 2px solid var(--link); outline-offset: 3px}
 svg {width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none}
 .symbols {position: absolute; height: 0; width: 0; overflow: hidden}
 img {display: block; max-width: 100%; height: auto}
 strong {color: var(--ink); font-weight: 600}
 h1,h2,h3,p,ul {margin: 0}
+p {text-wrap: pretty}
 p + p {margin-top: 1.04em}
 h1,h2,h3 {line-height: 1.24; color: var(--ink); font-weight: 650; text-wrap: pretty}
 h1 {font-size: 2.25rem; letter-spacing: -.04em}
@@ -41,10 +45,10 @@ h3 a:hover {color: var(--link)}
 header {border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 3}
 nav, .contacts a, .location, .resources, .resources a, .resources button, .modal-top, footer {display: flex; align-items: center}
 nav {justify-content: center; min-height: var(--header); gap: clamp(24px, 4vw, 56px)}
-nav a {color: var(--text); font-size: 1rem; font-weight: 500; position: relative; padding: .55em 0}
+nav a {display: flex; align-items: center; min-height: 44px; color: var(--text); font-size: 1rem; font-weight: 500; position: relative; padding: .55em 0}
 nav a:hover, nav a[aria-current] {color: var(--link); text-decoration: none}
 nav a[aria-current]::after {content:""; position: absolute; bottom: 1px; left: 0; height: 2px; width: 100%; background: var(--link); border-radius: 2px}
-.resources a, .resources button {justify-content: center; gap: .46em; color: #25455f; border: 1px solid #c5d0d9; font-weight: 500; border-radius: 5px; white-space: nowrap; transition: border-color .15s, color .15s, background .15s}
+.resources a, .resources button {justify-content: center; gap: .46em; color: #25455f; border: 1px solid #c5d0d9; font-weight: 500; border-radius: 5px; white-space: nowrap}
 .resources a:hover,.resources button:hover {color: var(--link); border-color: currentColor; background: #f4f9ff; text-decoration: none}
 
 .layout {
@@ -56,7 +60,7 @@ nav a[aria-current]::after {content:""; position: absolute; bottom: 1px; left: 0
 }
 .profile {position: sticky; top: calc(var(--header) + 42px); align-self: start; font-size: 1rem}
 .position {text-wrap: balance; margin: .35rem 0 0; line-height: 1.55; color: var(--text)}
-.uni {display: inline-block}
+.uni, .person, .journal span {display: inline-block}
 .contacts {list-style: none; margin-top: 22px; padding: 19px 0 0; border-top: 1px solid var(--line); max-width: 225px}
 .location, .contacts a {gap: .76rem; width: fit-content; padding: 5px 0; color: var(--text)}
 .contacts a:hover {color: var(--link)}
@@ -68,13 +72,15 @@ section h2 {padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-b
 #publications h2 {margin-bottom: 24px}
 .paper {display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 4.7%; align-items: center; font-size: 1rem; line-height: 1.5}
 .paper + .paper {margin-top: 30px; padding-top: 30px; border-top: 1px solid #e9edf0}
-.figure {width: 100%; max-width: 220px; margin: auto}
+.figure {width: 100%; max-width: 220px; object-fit: contain; margin: auto}
 .authors {margin-top: 8px}
 .journal {margin-top: 2px; color: var(--muted)}
+.summary {margin-top: .65em}
 .resources {gap: 8px; margin-top: 14px; flex-wrap: wrap}
 .resources a,.resources button {font-size: .9rem; min-height: 34px; padding: 4px 10px}
 .resources svg {width: 16px; height: 16px}
 footer {margin: 56px 0 36px; border-top: 1px solid var(--line); padding-top: 22px; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font-size: .94rem; color: var(--muted)}
+footer a {overflow-wrap: anywhere}
 
 dialog {width: min(580px,92%); max-height: 92dvh; background: white; padding: 26px 30px 30px; color: var(--text); border: 1px solid #dae1e7; border-radius: 12px; box-shadow: 0 16px 80px #16314f26; font-size: 1rem}
 dialog::backdrop {background: #10223566}
@@ -83,7 +89,7 @@ body:has(dialog[open]) {overflow: hidden}
 .modal-top h2 {font-size: 1.55rem}
 .close {color: var(--text); display: grid; place-content: center; width: 36px; height: 36px; background: #f2f6f9; border-radius: 50%}
 .close:hover {background: #dce9f3}
-#citation-text {font: .89rem/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f7fa; border: 1px solid #e0e7ec; border-radius: 5px; padding: 16px; color: var(--ink)}
+#citation-text {max-height: 50dvh; overflow: auto; font: .89rem/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f7fa; border: 1px solid #e0e7ec; border-radius: 5px; padding: 16px; color: var(--ink)}
 #copy-status {font-size: .9rem; color: var(--link)}
 
 @media (max-height: 490px) {
@@ -108,7 +114,7 @@ body:has(dialog[open]) {overflow: hidden}
 @media (max-width: 660px) {
   :root {--header: 56px}
   .wrap {width: calc(100% - 40px)}
-  nav {gap: clamp(14px, 6vw, 28px)}
+  nav {gap: clamp(14px, 6vw, 28px); flex-wrap: wrap; row-gap: 0}
   nav a {font-size: .91rem}
   .layout {padding-top: 26px}
   .profile {margin-bottom: 27px}
@@ -116,33 +122,33 @@ body:has(dialog[open]) {overflow: hidden}
   .contacts {font-size: .91rem; column-gap: clamp(10px, 4vw, 24px); margin-top: 10px}
   .location {display: none}
   .contacts svg {width: 16px; height: 16px}
-  .contacts a {gap: 5px; min-height: 39px}
+  .contacts a {gap: 5px; min-height: 44px}
   body {font-size: 1.02rem}
   section + section {margin-top: 35px}
   section h2 {margin-bottom: 15px; padding-bottom: 8px; font-size: 1.55rem}
   h3 {font-size: 1.14rem}
-  .paper {display: block; font-size: .98rem}
+  .paper {display: block}
   .figure {width: 168px; margin: 0 auto 20px}
-  .resources a,.resources button {min-height: 38px; font-size: .875rem; padding-inline: 9px}
+  .resources a,.resources button {min-height: 44px; font-size: .875rem; padding-inline: 9px}
   .resources {gap: 8px}
   footer {margin-top: 36px; padding-top: 16px; font-size: .88rem}
   dialog {padding: 20px; font-size: .94rem}
+  .close {width: 44px; height: 44px}
   .modal-top h2 {font-size: 1.3rem}
 }
-@media (max-width: 400px) {
+@media (max-width: 430px) {
   .wrap {width: calc(100% - 30px)}
-  .contacts {font-size: .86rem; column-gap: 10px}
+  .contacts {font-size: .875rem; column-gap: 10px}
   .contacts svg {width: 14px; height: 14px}
-  nav a {font-size: .84rem}
-  .resources a,.resources button {font-size: .8rem; padding: 4px 7px; gap: 4px}
+  nav a {font-size: .875rem}
+  .resources a,.resources button {padding: 4px 7px; gap: 4px}
   .resources {gap: 5px}
   .resources svg {width: 14px; height: 14px}
 }
-@media (prefers-reduced-motion: no-preference) {
-  html {scroll-behavior: smooth}
-}
-@media (prefers-reduced-motion: reduce) {
-  * {transition: none!important}
+@media (max-width: 374px) {
+  .contacts {display: grid; grid-template-columns: repeat(2, max-content); column-gap: 24px}
+  .paper:first-of-type .resources {display: grid; grid-template-columns: 1fr 1fr; gap: 8px}
+  dialog {padding: 14px}
 }
 @media print {
   header, .contacts, .resources, dialog {display: none}

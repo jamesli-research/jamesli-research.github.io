@@ -6,4 +6,5 @@ GitHub Pages serves the root of the `main` branch. Open `index.html` in a browse
 
 - Edit the profile, publications and background in `index.html`.
 - Update the matching BibTeX entries in `site.js` when adding or revising papers.
+- After changing `style.css` or `site.js`, increment that file’s `?v=` number in `index.html` so browsers fetch the new version.
 - The publication illustrations are in `assets/`.
